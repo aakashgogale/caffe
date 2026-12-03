@@ -1,0 +1,7 @@
+node_modules
+dist
+.DS_Store
+*.log
+
+# Original full-size photos (site uses the optimised WebP copies in public/images)
+photos-original/

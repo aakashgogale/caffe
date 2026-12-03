@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Libre Caslon Text", Georgia, "Times New Roman", serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-script: "Caveat", cursive;
+  --font-hindi: "Tiro Devanagari Hindi", "Noto Serif Devanagari", serif;
+  --font-typewriter: "Courier Prime", "Courier New", monospace;
+
+  --animate-fade-up: fade-up 0.45s ease-out both;
+  --animate-kenburns: kenburns 18s ease-in-out infinite alternate;
+  @keyframes kenburns {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.12);
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  --color-cream-50: #fdfbf8;
+  --color-cream-100: #f8f3ed;
+  --color-cream-200: #efe6dc;
+  --color-cream-300: #e3d5c6;
+
+  --color-espresso-950: #22160f;
+  --color-espresso-900: #2c1c12;
+  --color-espresso-800: #3b2416;
+  --color-espresso-700: #4e3222;
+  --color-espresso-600: #6b4a36;
+
+  --color-caramel-500: #a87b57;
+  --color-caramel-400: #bf946f;
+
+  --color-ink: #24180f;
+  --color-muted: #6f6158;
+  --color-gold: #c8963e;
+
+  /* Accent colours from the printed menu card */
+  --color-maroon: #8c2a3c;
+  --color-maroon-soft: #f6e9e6;
+  --color-navy: #2d4a8f;
+  --color-navy-soft: #e8ecf5;
+  --color-olive: #6f7f43;
+  --color-olive-soft: #eef0e0;
+  --color-menu-cream: #fbf8ea;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-cream-100 font-sans text-ink antialiased;
+    /* Safety net: nothing can cause sideways scrolling on phones */
+    overflow-x: clip;
+    /* Keep content clear of the notch in landscape (viewport-fit=cover) */
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+  img {
+    -webkit-user-drag: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  ::selection {
+    @apply bg-espresso-800 text-cream-100;
+  }
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
